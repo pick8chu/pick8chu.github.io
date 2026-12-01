@@ -36,7 +36,7 @@
     <button class="cc" id="palette-btn" data-cmd="palette" aria-label="Search notes" aria-keyshortcuts="Meta+K Control+K"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="cc-text">Search</span><kbd class="mod-k">Ctrl K</kbd></button>
     <div class="top-right">
       {%- assign resume = site.data.topnav.topnav[0].items | where: "title", "Resume" | first %}
-      <a class="top-btn top-link" href="{{ resume.external_url }}">Resume</a>
+      <a class="top-btn top-link" href="{{ resume.external_url }}">Resume/CV</a>
       <button class="top-btn" id="theme-toggle" data-cmd="theme" aria-label="Toggle theme"><svg class="ic th-ic th-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic th-ic th-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic th-ic th-cup" aria-hidden="true"><use href="#i-cup"/></svg></button>
     </div>
   </header>
