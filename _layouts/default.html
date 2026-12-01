@@ -1,107 +1,94 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    {% include head.html %}
-    <script>
-        $(document).ready(function() {
-            // Initialize navgoco with default options
-            $("#mysidebar").navgoco({
-                caretHtml: '',
-                accordion: true,
-                openClass: 'active', // open
-                save: false, // leave false or nav highlighting doesn't work right
-                cookie: {
-                    name: 'navgoco',
-                    expires: false,
-                    path: '/'
-                },
-                slide: {
-                    duration: 400,
-                    easing: 'swing'
-                }
-            });
-
-            $("#collapseAll").click(function(e) {
-                e.preventDefault();
-                $("#mysidebar").navgoco('toggle', false);
-            });
-
-            $("#expandAll").click(function(e) {
-                e.preventDefault();
-                $("#mysidebar").navgoco('toggle', true);
-            });
-
-        });
-
-    </script>
-    <script>
-        $(function () {
-            $('[data-toggle="tooltip"]').tooltip()
-        })
-    </script>
-    <script>
-        $(document).ready(function() {
-            $("#tg-sb-link").click(function() {
-                $("#tg-sb-sidebar").toggle();
-                $("#tg-sb-content").toggleClass('col-md-9');
-                $("#tg-sb-content").toggleClass('col-md-12');
-                $("#tg-sb-icon").toggleClass('fa-toggle-on');
-                $("#tg-sb-icon").toggleClass('fa-toggle-off');
-            });
-        });
-    </script>
-    {% if page.datatable == true %}
-    <!-- Include the standard DataTables bits -->
-    <link rel="stylesheet" type="text/css" href="//cdn.datatables.net/1.10.13/css/jquery.dataTables.css">
-    <script type="text/javascript" charset="utf8" src="//cdn.datatables.net/1.10.13/js/jquery.dataTables.js"></script>
-    <!-- First, this walks through the tables that occur between ...-begin
-         and ...-end and add the "datatable" class to them.
-         Then it invokes DataTable's standard initializer
-         Credit here: http://www.beardedhacker.com/blog/2015/08/28/add-class-attribute-to-markdown-table/
-      -->
-    <script>
-      $(document).ready(function(){
-          $('div.datatable-begin').nextUntil('div.datatable-end', 'table').addClass('display');
-          $('table.display').DataTable( {
-              paging: true,
-              stateSave: true,
-              searching: true
-          });
-       });
-    </script>
-    {% endif %}
-
+{% include head.html %}
 </head>
-<script id="dsq-count-scr" src="//pick8chu.disqus.com/count.js" async></script>
 <body>
-{% include topnav.html %}
-<!-- Page Content -->
-<div class="container">
-  <div id="main">
-    <!-- Content Row -->
-    <div class="row">
-        {% assign content_col_size = "col-md-12" %}
-        {% unless page.hide_sidebar %}
-            <!-- Sidebar Column -->
-            <div class="col-md-3" id="tg-sb-sidebar">
-                {% include sidebar.html %}
-            </div>
-            {% assign content_col_size = "col-md-9" %}
-        {% endunless %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-files" viewBox="0 0 24 24"><path d="M14.5 3H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8.5a2 2 0 0 0 2-2V6z"/><path d="M14.5 3v3h3"/><path d="M8.5 21h8a3 3 0 0 0 3-3V9.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="7.5" r="2"/><path d="M6.5 7.5v9M17.5 9.5c0 4-5.5 3.5-9.6 7.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v5.5a4.5 4.5 0 0 1-4.5 4.5h-3a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.6M8 3.5v2.5M12 3.5v2.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-md" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4.5h4.5M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-js" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></symbol>
+  <symbol id="i-txt" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.2-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m8 5 4 4 4-4M8 19l4-4 4 4"/></symbol>
+</svg>
 
-        <!-- Content Column -->
-        <div class="{{content_col_size}}" id="tg-sb-content">
-            {{content}}
-        </div>
-    <!-- /.row -->
-</div>
-<!-- /.container -->
-</div>
-<!-- /#main -->
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="top-btn top-menu" id="drawer-btn" data-cmd="drawer-open" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <a class="brand" href="{{ '/index.html' | relative_url }}"><span class="brand-mark" aria-hidden="true">p8</span><span>pick8chu<span class="brand-dim"> notes</span></span></a>
     </div>
+    <button class="cc" id="palette-btn" data-cmd="palette" aria-label="Search notes" aria-keyshortcuts="Meta+K Control+K"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="cc-text">Search</span><kbd class="mod-k">Ctrl K</kbd></button>
+    <div class="top-right">
+      <button class="top-btn" id="theme-toggle" data-cmd="theme" aria-label="Toggle theme"><svg class="ic th-ic th-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic th-ic th-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic th-ic th-cup" aria-hidden="true"><use href="#i-cup"/></svg></button>
+    </div>
+  </header>
 
+  <aside class="sidebar" id="sidebar" aria-label="Notes">
+    <div class="side-head"><span>Notes</span><span class="grow"></span>
+      <button class="icon-btn" data-cmd="collapse" aria-label="Collapse all folders"><svg class="ic" aria-hidden="true"><use href="#i-collapse"/></svg></button>
+      <button class="icon-btn side-close" data-cmd="drawer-close" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="tree-scroll" id="tree-scroll"><nav class="tree" id="tree" aria-label="Notes by folder">{% include sidebar.html %}</nav></div>
+    <div class="side-foot">
+      <a href="{{ '/index.html' | relative_url }}"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>All notes</a>
+      <a href="https://github.com/pick8chu" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>GitHub</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" data-cmd="drawer-close" hidden></div>
+
+  <main class="main" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumb-list">
+      {%- if page.url == "/index.html" or page.url == "/" -%}
+      <li><span class="cr cr-cur" aria-current="page">Home</span></li>
+      {%- else -%}
+      {%- if crumb_top -%}
+      <li><a class="cr" href="{{ '/index.html' | relative_url }}?q={{ crumb_top | url_encode }}">{{ crumb_top }}</a></li>
+      {%- if crumb_sub -%}<li><a class="cr" href="{{ '/index.html' | relative_url }}?q={{ crumb_sub | url_encode }}">{{ crumb_sub }}</a></li>{%- endif -%}
+      {%- else -%}
+      <li><a class="cr" href="{{ '/index.html' | relative_url }}">Home</a></li>
+      {%- endif -%}
+      <li><span class="cr cr-cur" aria-current="page">{{ page.title }}</span></li>
+      {%- endif -%}
+    </ol><div class="progress" id="progress" aria-hidden="true"></div></nav>
+    <div class="editor no-outline" id="editor">
+      <div class="scroller" id="content" tabindex="-1">{{ content }}</div>
+      <aside class="outline" id="outline" aria-label="Outline">
+        <div class="pane-title"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Outline</div>
+        <ul class="ol-list" id="outline-list"></ul>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="pal-wrap" id="palette" hidden>
+  <div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="pal-field"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Search notes, or type > for commands" placeholder="Search notes, or type > for commands" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
+    <div class="pal-head" id="pal-head">Recently updated</div>
+    <ul class="pal-list" id="pal-list" role="listbox" aria-labelledby="pal-head"></ul>
+    <div class="pal-empty" id="pal-empty" hidden></div>
+    <div class="pal-foot" aria-hidden="true"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> move</span><span><kbd>&crarr;</kbd> open</span><span><kbd>esc</kbd> close</span><span><kbd>&gt;</kbd> commands</span></div>
+  </div>
+</div>
+<div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
+
+<script>window.P8_DATA = "{{ '/search.json' | relative_url }}";</script>
+<script src="{{ '/js/site.js' | relative_url }}"></script>
+{% if site.google_analytics %}{% include google_analytics.html %}{% endif %}
 </body>
-{% if site.google_analytics %}
-{% include google_analytics.html %}
-{% endif %}
 </html>

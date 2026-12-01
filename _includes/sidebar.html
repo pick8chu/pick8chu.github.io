@@ -1,58 +1,36 @@
-{% assign sidebar = site.data.sidebars[page.sidebar].entries %}
-
-<ul id="mysidebar" class="nav">
-  <li class="sidebarTitle">{{sidebar[0].product}} {{sidebar[0].version}}</li>
-  {% for entry in sidebar %}
-  {% for folder in entry.folders %}
-  {% if folder.output contains "web" %}
-  <li>
-      <a title="{{folder.title}}" href="#">{{folder.title}}</a>
-      <ul>
-          {% for folderitem in folder.folderitems %}
-          {% if folderitem.output contains "web" %}
-          {% if folderitem.external_url %}
-          <li><a title="{{folderitem.title}}" href="{{folderitem.external_url}}" target="_blank" rel="noopener">{{folderitem.title}}</a></li>
-          {% elsif page.url == folderitem.url %}
-          <li class="active"><a title="{{folderitem.title}}" href="{{folderitem.url | remove: "/"}}">{{folderitem.title}}</a></li>
-          {% elsif folderitem.type == "empty" %}
-          <li><a title="{{folderitem.title}}" href="{{folderitem.url | remove: "/"}}">{{folderitem.title}}</a></li>
-
-          {% else %}
-          <li><a title="{{folderitem.title}}" href="{{folderitem.url | remove: "/"}}">{{folderitem.title}}</a></li>
-          {% endif %}
-          {% for subfolders in folderitem.subfolders %}
-          {% if subfolders.output contains "web" %}
-          <li class="subfolders">
-              <a title="{{subfolders.title}}" href="#">{{ subfolders.title }}</a>
-              <ul>
-                  {% for subfolderitem in subfolders.subfolderitems %}
-                  {% if subfolderitem.output contains "web" %}
-                  {% if subfolderitem.external_url %}
-                  <li><a title="{{subfolderitem.title}}" href="{{subfolderitem.external_url}}" target="_blank" rel="noopener">{{subfolderitem.title}}</a></li>
-                  {% elsif page.url == subfolderitem.url %}
-                  <li class="active"><a title="{{subfolderitem.title}}" href="{{subfolderitem.url | remove: "/"}}">{{subfolderitem.title}}</a></li>
-                  {% else %}
-                  <li><a title="{{subfolderitem.title}}" href="{{subfolderitem.url | remove: "/"}}">{{subfolderitem.title}}</a></li>
-                  {% endif %}
-                  {% endif %}
-                  {% endfor %}
-              </ul>
-          </li>
-          {% endif %}
-          {% endfor %}
-          {% endif %}
-          {% endfor %}
-      </ul>
-   </li>
-     {% endif %}
-      {% endfor %}
-      {% endfor %}
-      <!-- if you aren't using the accordion, uncomment this block:
-         <p class="external">
-             <a href="#" id="collapseAll">Collapse All</a> | <a href="#" id="expandAll">Expand All</a>
-         </p>
-         -->
-</ul>
-
-<!-- this highlights the active parent class in the navgoco sidebar. this is critical so that the parent expands when you're viewing a page. This must appear below the sidebar code above. Otherwise, if placed inside customscripts.js, the script runs before the sidebar code runs and the class never gets inserted.-->
-<script>$("li.active").parents('li').toggleClass("active");</script>
+{%- comment -%}
+Notes tree from _data/sidebars/mydoc_sidebar.yml. Same walk as search.json.
+A folder item's `subfolders` (and an item that holds `subfolderitems` itself) become
+sub-folders of the top folder. About goes last, as in the design.
+Sets crumb_top / crumb_sub for the breadcrumb in the default layout.
+{%- endcomment -%}
+{%- assign crumb_top = nil -%}{%- assign crumb_sub = nil -%}
+{%- assign folders = site.data.sidebars.mydoc_sidebar.entries.first.folders | where_exp: "f", "f.output contains 'web'" -%}
+{%- assign about = folders | where: "title", "About" -%}
+{%- assign folders = folders | where_exp: "f", "f.title != 'About'" | concat: about -%}
+{%- for top in folders -%}
+{%- assign files = top.folderitems | where_exp: "i", "i.url != nil" | where_exp: "i", "i.url != '/index.html'" | sort_natural: "url" -%}
+{%- assign subs = "" | split: "" -%}
+{%- for fi in top.folderitems -%}
+{%- if fi.subfolders -%}{%- assign subs = subs | concat: fi.subfolders -%}{%- endif -%}
+{%- if fi.subfolderitems -%}{%- assign subs = subs | push: fi -%}{%- endif -%}
+{%- endfor -%}
+{%- assign n = files.size -%}
+{%- for s in subs -%}{%- assign n = n | plus: s.subfolderitems.size -%}{%- endfor -%}
+<details class="x-dir" open><summary class="x-row" style="--d:0"><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg><span class="x-name">{{ top.title }}</span><span class="x-count">{{ n }}</span></summary>
+{%- for s in subs -%}
+{%- assign hit = s.subfolderitems | where: "url", page.url | size -%}
+{%- if hit > 0 -%}{%- assign crumb_top = top.title -%}{%- assign crumb_sub = s.title -%}{%- endif -%}
+<details class="x-dir"{% if hit > 0 %} open{% endif %}><summary class="x-row" style="--d:1"><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg><span class="x-name">{{ s.title }}</span><span class="x-count">{{ s.subfolderitems.size }}</span></summary>
+{%- assign items = s.subfolderitems | sort_natural: "url" -%}
+{%- for f in items -%}
+<a class="x-row x-file{% if f.url == page.url %} active" aria-current="page{% endif %}" href="{{ f.url | relative_url }}" style="--d:2"><span class="x-name">{{ f.title }}</span></a>
+{%- endfor -%}
+</details>
+{%- endfor -%}
+{%- for f in files -%}
+{%- if f.url == page.url -%}{%- assign crumb_top = top.title -%}{%- endif -%}
+<a class="x-row x-file{% if f.url == page.url %} active" aria-current="page{% endif %}" href="{{ f.url | relative_url }}" style="--d:1"><span class="x-name">{{ f.title }}</span></a>
+{%- endfor -%}
+</details>
+{%- endfor -%}
