@@ -182,7 +182,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .top-btn:hover{background:var(--bg-hover);color:var(--text)}
 .top-btn:active,.icon-btn:active{transform:translateY(1px)}
 .top-menu{display:none}
-.top-btn.top-link{width:auto;padding:0 10px;font:13.5px/1 var(--sans)}
+.top-btn.top-link{display:inline-flex;align-items:center;gap:6px;width:auto;height:32px;margin-right:6px;padding:0 12px;border-radius:8px;background:var(--acc);color:var(--on-acc);font:600 13px/1 var(--sans);transition:filter .15s}
+.top-btn.top-link:hover{background:var(--acc);color:var(--on-acc);filter:brightness(1.08)}
 
 .sidebar{grid-area:side;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--bg-side);border-right:1px solid var(--line)}
 .side-head{display:flex;align-items:center;gap:2px;height:44px;padding:0 6px 0 18px;font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -343,6 +344,8 @@ button.cr:hover,a.cr:hover{background:var(--bg-hover);color:var(--text)}
   .cc .cc-text,.cc kbd{display:none}
   .cc .ic{width:18px;height:18px}
   .top-btn .ic{width:18px;height:18px}
+  .top-btn.top-link{height:34px;margin-right:2px;padding:0 10px}
+  .top-btn.top-link .ic{width:16px;height:16px}
   .sidebar{position:fixed;top:0;bottom:0;left:0;z-index:96;width:min(320px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform .26s cubic-bezier(.3,.7,.2,1),visibility 0s linear .26s;box-shadow:0 0 40px -10px var(--shadow-c)}
   .app.drawer-open .sidebar{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.3,.7,.2,1)}
   .app.side-hidden .sidebar{display:flex}
