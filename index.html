@@ -1,0 +1,39 @@
+---
+title: "Home"
+keywords: homepage
+sidebar: mydoc_sidebar
+permalink: index.html
+layout: default
+comments: false
+---
+<div class="welcome dash">
+  <header class="w-intro">
+    <h1>{{ site.site_title }}</h1>
+    <div class="w-row">
+      <button class="w-search" data-cmd="palette"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search <span data-stat="notes">all</span> notes</span><kbd class="kbd-only mod-k">Ctrl K</kbd></button>
+      <p class="w-stats"><span><b data-stat="notes">–</b> notes</span><span><b data-stat="folders">–</b> folders</span><span>last edit <b data-stat="last">–</b></span></p>
+    </div>
+  </header>
+  <h2 class="w-h d-gh">graph</h2>
+  <div class="graph-frame" id="homeFrame">
+    <canvas tabindex="0" role="application" aria-roledescription="notes graph" aria-label="Graph of every note by folder. Drag to move, focus and scroll to zoom, arrow keys to step through notes."></canvas>
+    <div class="g-tip" hidden></div>
+    <p class="sr-only" data-live aria-live="polite"></p>
+    <div class="g-ctl"><button class="cbtn" data-zoom="1.25" aria-label="Zoom in">+</button><button class="cbtn" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="cbtn" data-reset aria-label="Reset view"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></button></div>
+    <p class="g-hint" data-hint>click, then scroll to zoom</p>
+  </div>
+  <div class="w-grid">
+    <div>
+      <h2 class="w-h">recent</h2>
+      <ol class="w-recent" id="dash-recent"></ol>
+    </div>
+    <div>
+      <h2 class="w-h">all notes</h2>
+      <div class="sv-field d-filter"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="dash-q">Filter notes</label><input id="dash-q" type="search" placeholder="Filter by title, folder or year" autocomplete="off"></div>
+      <p class="sv-count" id="dash-count" aria-live="polite"></p>
+      <div id="noteList"></div>
+    </div>
+  </div>
+  <p class="home-foot">Notes kept since March 23, 2020. <a href="{{ '/about_contact_me.html' | relative_url }}">Contact me</a>. Icon made by <a href="https://www.flaticon.com/authors/those-icons">Those Icons</a> from <a href="http://www.flaticon.com/">flaticon.com</a>.</p>
+</div>
+<script src="{{ '/js/home.js' | relative_url }}" defer></script>
