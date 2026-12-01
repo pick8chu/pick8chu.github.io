@@ -182,6 +182,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .top-btn:hover{background:var(--bg-hover);color:var(--text)}
 .top-btn:active,.icon-btn:active{transform:translateY(1px)}
 .top-menu{display:none}
+.top-btn.top-link{width:auto;padding:0 10px;font:13.5px/1 var(--sans)}
 
 .sidebar{grid-area:side;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--bg-side);border-right:1px solid var(--line)}
 .side-head{display:flex;align-items:center;gap:2px;height:44px;padding:0 6px 0 18px;font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
