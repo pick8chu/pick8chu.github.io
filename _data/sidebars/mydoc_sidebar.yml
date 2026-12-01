@@ -347,6 +347,13 @@ entries:
                     url: /day11.html
                     output: web, pdf
 
+              - title: Advent Of Code 26'
+                output: web
+                subfolderitems:
+                  - title: Day 1
+                    url: /day1.html
+                    output: web, pdf
+
       - title: Study
         output: web,pdf
         folderitems:
